@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rainfall Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h1>🌧️ Rainfall Dashboard</h1>
+
+<select id="algo">
+    <option value="knn">KNN</option>
+    <option value="svm">SVM</option>
+    <option value="mlp">MLP</option>
+</select>
+
+<button onclick="loadMetrics()">Show Metrics</button>
+
+<div id="metrics"></div>
+
+<canvas id="metricChart"></canvas>
+<canvas id="confChart"></canvas>
+
+<button onclick="compareModels()">Compare Models</button>
+<canvas id="compareChart"></canvas>
+
+<h2>Prediction</h2>
+
+<input id="MaxTemp" placeholder="MaxTemp">
+<input id="Humidity9am" placeholder="Humidity9am">
+<input id="Humidity3pm" placeholder="Humidity3pm">
+<input id="Pressure9am" placeholder="Pressure9am">
+<input id="Pressure3pm" placeholder="Pressure3pm">
+<input id="Temp9am" placeholder="Temp9am">
+<input id="Temp3pm" placeholder="Temp3pm">
+<input id="Month" placeholder="Month">
+
+<button onclick="predict()">Predict</button>
+
+<h3 id="result"></h3>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>

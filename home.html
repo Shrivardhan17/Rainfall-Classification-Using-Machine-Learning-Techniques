@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rainfall AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background: radial-gradient(circle at top left, #0f2027, #203a43, #2c5364);
+    color:white;
+    overflow:hidden;
+}
+
+/* BACKGROUND PARTICLES */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:0;
+}
+
+/* FLOATING BLOBS */
+.blob{
+    position:absolute;
+    width:300px;
+    height:300px;
+    background:linear-gradient(135deg,#00f2fe,#4facfe);
+    filter:blur(120px);
+    opacity:0.4;
+    animation:float 12s infinite alternate ease-in-out;
+}
+
+.blob:nth-child(1){ top:10%; left:10%; }
+.blob:nth-child(2){ bottom:10%; right:10%; background:#00ff9d; }
+
+@keyframes float{
+    from{ transform:translateY(0px);}
+    to{ transform:translateY(80px);}
+}
+
+/* MAIN LAYOUT */
+.wrapper{
+    position:relative;
+    z-index:2;
+    display:grid;
+    grid-template-columns: 1.2fr 1fr;
+    height:100vh;
+    padding:40px;
+    gap:30px;
+}
+
+/* LEFT SIDE */
+.left{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.title{
+    font-size:60px;
+    font-weight:700;
+    background:linear-gradient(90deg,#00f2fe,#4facfe);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.subtitle{
+    margin-top:10px;
+    opacity:0.7;
+    font-size:18px;
+}
+
+.feature-grid{
+    margin-top:40px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.card{
+    padding:20px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.1);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 40px rgba(0,242,254,0.3);
+}
+
+.card h3{
+    color:#00f2fe;
+    margin-bottom:5px;
+}
+
+/* RIGHT PANEL */
+.panel{
+    padding:30px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(25px);
+    border:1px solid rgba(255,255,255,0.1);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+/* ALGO GRID */
+.algos{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+    margin-top:20px;
+}
+
+.algo{
+    padding:15px;
+    border-radius:15px;
+    text-align:center;
+    cursor:pointer;
+    background:rgba(255,255,255,0.08);
+    transition:0.3s;
+}
+
+.algo:hover{
+    background:linear-gradient(135deg,#00f2fe,#4facfe);
+    transform:scale(1.05);
+}
+
+.algo.active{
+    background:linear-gradient(135deg,#00ff9d,#00c853);
+}
+
+/* BUTTONS */
+button{
+    margin-top:20px;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.primary{
+    background:linear-gradient(135deg,#00f2fe,#4facfe);
+}
+
+.secondary{
+    background:linear-gradient(135deg,#00ff9d,#00c853);
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 10px 30px rgba(0,242,254,0.5);
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .wrapper{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<div class="blob"></div>
+<div class="blob"></div>
+
+<div class="wrapper">
+
+    <!-- LEFT -->
+    <div class="left">
+        <div class="title">🌧 Rainfall AI</div>
+        <div class="subtitle">Next-Gen Weather Intelligence Platform</div>
+
+        <div class="feature-grid">
+            <div class="card">
+                <h3>📄 Abstract</h3>
+                <p>AI-based rainfall prediction using atmospheric parameters.</p>
+            </div>
+
+            <div class="card">
+                <h3>🎯 Objective</h3>
+                <p>Compare ML models & deliver high accuracy forecasting.</p>
+            </div>
+
+            <div class="card">
+                <h3>⚡ Real-time</h3>
+                <p>Instant predictions with responsive dashboard.</p>
+            </div>
+
+            <div class="card">
+                <h3>🌾 Smart Farming</h3>
+                <p>Crop recommendations based on rainfall.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="panel">
+        <h2>⚙ Choose Algorithm</h2>
+
+        <div class="algos" id="algos">
+            <div class="algo" data-val="knn">KNN</div>
+            <div class="algo" data-val="svm">SVM</div>
+            <div class="algo" data-val="mlp">MLP</div>
+            <div class="algo" data-val="random_forest">Random Forest</div>
+            <div class="algo" data-val="decision_tree">Decision Tree</div>
+            <div class="algo" data-val="logistic">Logistic</div>
+            <div class="algo" data-val="naive_bayes">Naive Bayes</div>
+            <div class="algo" data-val="adaboost">AdaBoost</div>
+            <div class="algo" data-val="gradient_boost">Gradient Boost</div>
+        </div>
+
+        <button class="primary" onclick="go()">🚀 Launch Dashboard</button>
+        <button class="secondary" onclick="window.location.href='/crop'">🌾 Crop Prediction</button>
+    </div>
+
+</div>
+
+<script>
+
+/* PARTICLES */
+const canvas=document.getElementById("bg");
+const ctx=canvas.getContext("2d");
+
+function resize(){
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+}
+resize();
+window.addEventListener("resize",resize);
+
+let particles=[];
+for(let i=0;i<100;i++){
+    particles.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        r:Math.random()*2+1,
+        dx:(Math.random()-0.5)*0.6,
+        dy:(Math.random()-0.5)*0.6
+    });
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach(p=>{
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle="rgba(255,255,255,0.5)";
+        ctx.fill();
+
+        p.x+=p.dx;
+        p.y+=p.dy;
+
+        if(p.x<0||p.x>canvas.width) p.dx*=-1;
+        if(p.y<0||p.y>canvas.height) p.dy*=-1;
+    });
+
+    requestAnimationFrame(animate);
+}
+animate();
+
+/* ALGO SELECT */
+let selected="knn";
+
+document.querySelectorAll(".algo").forEach(el=>{
+    el.onclick=()=>{
+        document.querySelectorAll(".algo").forEach(a=>a.classList.remove("active"));
+        el.classList.add("active");
+        selected=el.dataset.val;
+    }
+});
+
+/* NAV */
+function go(){
+    document.body.style.opacity="0.5";
+    setTimeout(()=>{
+        window.location.href="/dashboard/"+selected;
+    },400);
+}
+
+</script>
+
+</body>
+</html>

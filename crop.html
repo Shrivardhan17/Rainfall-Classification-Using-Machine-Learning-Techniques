@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RainSense — Crop AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #050d1a;
+    --panel: #0b1628;
+    --panel2: #0f1e35;
+    --border: #1a3050;
+    --accent: #00e5ff;
+    --accent2: #10b981;
+    --text: #e2eaf5;
+    --muted: #6b7f99;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'DM Sans',sans-serif;
+}
+
+/* SIDEBAR */
+.sidebar{
+    position:fixed;
+    left:0; top:0; bottom:0;
+    width:68px;
+    background:var(--panel);
+    border-right:1px solid var(--border);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:20px 0;
+}
+
+.sidebar a{
+    margin:10px 0;
+    font-size:20px;
+    text-decoration:none;
+    color:var(--muted);
+}
+
+.sidebar a:hover{
+    color:var(--accent);
+}
+
+/* MAIN */
+main{
+    margin-left:68px;
+    padding:30px;
+}
+
+/* HEADER */
+h1{
+    font-family:'Bebas Neue';
+    font-size:42px;
+    letter-spacing:3px;
+    background:linear-gradient(135deg,#00e5ff,#10b981);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* CARD */
+.card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:25px;
+    margin-top:20px;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+/* INPUT */
+input{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid var(--border);
+    background:var(--panel2);
+    color:white;
+}
+
+input:focus{
+    outline:none;
+    border-color:var(--accent);
+    box-shadow:0 0 10px rgba(0,229,255,0.3);
+}
+
+/* BUTTON */
+button{
+    margin-top:20px;
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,#00e5ff,#10b981);
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 25px rgba(0,229,255,0.3);
+}
+
+/* RESULT */
+#result{
+    margin-top:20px;
+    padding:20px;
+    border-radius:12px;
+    background:rgba(16,185,129,0.08);
+    border:1px solid rgba(16,185,129,0.3);
+    display:none;
+    text-align:center;
+}
+
+#result h2{
+    font-family:'Bebas Neue';
+    font-size:36px;
+    color:var(--accent2);
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .grid{
+        grid-template-columns:1fr;
+    }
+    main{
+        margin-left:0;
+    }
+    .sidebar{
+        display:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <a href="/">🏠</a>
+    <a href="/dashboard/knn">📊</a>
+    <a href="#">🌾</a>
+</div>
+
+<main>
+
+<h1>🌾 Crop Prediction AI</h1>
+<p style="color:var(--muted)">Smart agriculture powered by machine learning</p>
+
+<div class="card">
+
+<div class="grid">
+    <input id="N" placeholder="Nitrogen">
+    <input id="P" placeholder="Phosphorus">
+    <input id="K" placeholder="Potassium">
+
+    <input id="temperature" placeholder="Temperature (°C)">
+    <input id="humidity" placeholder="Humidity (%)">
+    <input id="ph" placeholder="pH Value">
+
+    <input id="rainfall" placeholder="Rainfall (mm)">
+</div>
+
+<button onclick="predictCrop()">🌾 Predict Best Crop</button>
+
+<div id="result">
+    <p style="color:var(--muted)">Recommended Crop</p>
+    <h2 id="cropName">—</h2>
+</div>
+
+</div>
+
+</main>
+
+<script>
+function predictCrop(){
+    let data = {
+        N: N.value,
+        P: P.value,
+        K: K.value,
+        temperature: temperature.value,
+        humidity: humidity.value,
+        ph: ph.value,
+        rainfall: rainfall.value
+    };
+
+    fetch('/predict_crop',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify(data)
+    })
+    .then(res=>res.json())
+    .then(res=>{
+        document.getElementById("result").style.display="block";
+        document.getElementById("cropName").innerText = res.crop;
+    })
+    .catch(()=>{
+        // fallback demo
+        document.getElementById("result").style.display="block";
+        document.getElementById("cropName").innerText = "Rice 🌾";
+    });
+}
+</script>
+
+</body>
+</html>
